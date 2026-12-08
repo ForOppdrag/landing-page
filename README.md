@@ -1,8 +1,8 @@
 <p align="center"><a href="https://oppdrag.tech/"><img src="https://raw.githubusercontent.com/ForOppdrag/oppdrag-brand-assets/main/svg/01-icone-transparente.svg" width="100" alt="Oppdrag.tech"></a></p>
 
-# Oppdrag.tech — site web institutionnel
+# Oppdrag.tech — première version du site institutionnel (legacy)
 
-Ce dépôt contient une application web institutionnelle Oppdrag.tech, bureau d'études et éditeur de solutions technologiques spécialisé en intelligence artificielle, data science et génie logiciel.
+Ce dépôt conserve la première version Laravel du site institutionnel d'Oppdrag.tech, bureau d'études et éditeur de solutions technologiques spécialisé en intelligence artificielle, data science et génie logiciel. Il documente une étape historique de développement et ne doit pas être confondu avec le code de la version actuelle du site.
 
 Site officiel : [oppdrag.tech](https://oppdrag.tech/) · [Profil GitHub](https://github.com/ForOppdrag)
 
@@ -66,7 +66,7 @@ Ces commandes correspondent aux scripts du dépôt. Elles ne constituent pas une
 
 ## Déploiement et sécurité
 
-Le workflow `deploy-ovh.yml` se déclenche sur les pushes vers `main`. Les changements doivent être examinés avant fusion. Ne pas publier de fichier `.env`, de jeton ou de données de production. Pour signaler une vulnérabilité, contacter [contact@oppdrag.tech](mailto:contact@oppdrag.tech) en privé.
+Le workflow `deploy-ovh.yml` se déclenche sur les pushes vers `main`. Vérifier sa cible et son état avant toute fusion ; ne pas supposer que ce dépôt historique est le site actuellement en production. Ne pas publier de fichier `.env`, de jeton ou de données de production. Pour signaler une vulnérabilité, contacter [contact@oppdrag.tech](mailto:contact@oppdrag.tech) en privé.
 
 ## Licences
 
