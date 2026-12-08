@@ -1,61 +1,75 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+<p align="center"><a href="https://oppdrag.tech/"><img src="https://raw.githubusercontent.com/ForOppdrag/oppdrag-brand-assets/main/svg/01-icone-transparente.svg" width="100" alt="Oppdrag.tech"></a></p>
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+# Oppdrag.tech — site web institutionnel
 
-## About Laravel
+Ce dépôt contient une application web institutionnelle Oppdrag.tech, bureau d'études et éditeur de solutions technologiques spécialisé en intelligence artificielle, data science et génie logiciel.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Site officiel : [oppdrag.tech](https://oppdrag.tech/) · [Profil GitHub](https://github.com/ForOppdrag)
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Périmètre du dépôt
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Présentation de l'entreprise, pages institutionnelles, formulaire de contact et inscription à la newsletter. Le code de Mnemo et des autres produits propriétaires n'est pas distribué dans ce dépôt.
 
-## Learning Laravel
+## Stack technique
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+| Composant | Technologie |
+| --- | --- |
+| Backend | PHP 8.2+, Laravel 12 |
+| Frontend | Blade, Vite 6, Tailwind CSS 4 |
+| Données locales | SQLite (configuration d'exemple) |
+| Tests | PHPUnit 11, Laravel test runner |
+| Déploiement | GitHub Actions / OVH |
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+## Démarrage local
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Prérequis : PHP compatible avec les dépendances Composer, Composer, Node.js 20 (version utilisée dans le workflow), npm et les extensions PHP requises.
 
-## Laravel Sponsors
+```bash
+git clone https://github.com/ForOppdrag/landing-page.git
+cd landing-page
+composer install
+npm ci
+```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+Copier `.env.example` vers `.env` et adapter les paramètres à l'environnement local.
 
-### Premium Partners
+```bash
+php artisan key:generate
+```
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+Pour la configuration SQLite par défaut, créer le fichier `database/database.sqlite` s'il n'existe pas, puis lancer :
 
-## Contributing
+```bash
+php artisan migrate
+composer run dev
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Le serveur Laravel est normalement accessible à l'adresse http://localhost:8000. Configurer un transport de mail de test avant d'essayer les formulaires ; ne pas utiliser de données personnelles réelles.
 
-## Code of Conduct
+## Vérifications
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+composer test
+npm run build
+```
 
-## Security Vulnerabilities
+Ces commandes correspondent aux scripts du dépôt. Elles ne constituent pas une attestation de sécurité ni un benchmark du site.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Architecture
 
-## License
+- `app/` : logique applicative et contrôleurs
+- `routes/` : routage
+- `resources/` : vues et ressources frontend
+- `database/` : migrations et configuration locale
+- `tests/` : tests applicatifs
+- `.github/workflows/` : automatisation du déploiement
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Déploiement et sécurité
+
+Le workflow `deploy-ovh.yml` se déclenche sur les pushes vers `main`. Les changements doivent être examinés avant fusion. Ne pas publier de fichier `.env`, de jeton ou de données de production. Pour signaler une vulnérabilité, contacter [contact@oppdrag.tech](mailto:contact@oppdrag.tech) en privé.
+
+## Licences
+
+Laravel est distribué sous licence MIT. Les conditions propres aux contenus et éléments de marque Oppdrag.tech ne sont pas modifiées par ce README. Consulter [oppdrag-brand-assets](https://github.com/ForOppdrag/oppdrag-brand-assets) pour les ressources graphiques et leurs conditions d'utilisation.
+
+Documentation du framework : [Laravel](https://laravel.com/docs).
